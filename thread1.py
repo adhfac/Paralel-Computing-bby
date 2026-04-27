@@ -47,21 +47,21 @@ if __name__ == "__main__":
 #     sampel job sekuensial, no parallel
     tstart = -time.perf_counter_ns()
     
-#     for i in range(10):
-#         job1()
+    # for i in range(10):
+    #     job1()
 
 #     thd1 = threading.Thread(name="Thread1",target=job1,args=(0.5,), daemon=True)
 #     thd2 = threading.Thread(name="Thread2",target=job1,args=(0.5,), daemon=True)
 #     thd3 = threading.Thread(name="Thread3",target=job1,args=(0.5,), daemon=True)
 #     thd4 = threading.Thread(name="Thread4",target=job1,args=(0.5,), daemon=True)
 #     thd5 = threading.Thread(name="Thread5",target=job1,args=(0.5,), daemon=True)
-#     
+# #     
 #     thd1.start()
 #     thd2.start()
 #     thd3.start()
 #     thd4.start()
 #     thd5.start()
-#     
+# #     
 #     thd1.join()
 #     thd2.join()
 #     thd3.join()
@@ -69,14 +69,14 @@ if __name__ == "__main__":
 #     thd5.join()
     
     lst_thd = []
-    for i in range(5):
+    for i in range(1000):
         lst_thd.append( threading.Thread(name=f"Thread-{i+1}",target=job1,args=(0.1,), daemon=True) )
         
     for i, thread_obj in enumerate(lst_thd):
         thread_obj.start()
         
-#     for i, thread_obj in enumerate(lst_thd):
-#         thread_obj.join()
+    for i, thread_obj in enumerate(lst_thd):
+        thread_obj.join()
         
     
     tstart += time.perf_counter_ns()
